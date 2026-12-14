@@ -1,5 +1,7 @@
 # Chemiczne Party – wersja deweloperska
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Chemiczne Party na CappySoft.pl](https://cappysoft.pl/2026/11/08/chemiczne-party/)
+
 Planszowa gra edukacyjna z chemii (PL/EN) dla 2–4 graczy przy jednym ekranie, z mini-grami.
 Ta wersja ma ten sam kod co wersja jednoplikowa, ale podzielony na osobne pliki, żeby łatwiej było go edytować.
 
