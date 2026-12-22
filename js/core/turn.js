@@ -29,7 +29,7 @@ async function resolveTile(p){
   const tp=TILE_TYPES[p.pos];
   if(tp==='plus'){giveAtoms(p,3);sfx.ok();addLog(()=>t('logPlus',nm(p)));renderPanel();await toast(t('plus3'),800);return false}
   if(tp==='minus'){giveAtoms(p,-3);sfx.bad();addLog(()=>t('logMinus',nm(p)));renderPanel();await toast(t('trap'),900);return false}
-  if(tp==='quiz'){const ok=await askQuestion(takeQuestion(),p,25);if(ok){giveAtoms(p,5);addLog(()=>t('logQok',nm(p)))}else addLog(()=>t('logQbad',nm(p)));renderPanel();return false}
+  if(tp==='quiz'){const q=takeQuestion(),ok=await (Room.canAsk(p)?Room.question(q,p):askQuestion(q,p,25));if(ok){giveAtoms(p,5);addLog(()=>t('logQok',nm(p)))}else addLog(()=>t('logQbad',nm(p)));renderPanel();return false}
   if(tp==='event')return await eventTile(p);
   return false;
 }

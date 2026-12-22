@@ -37,7 +37,7 @@ const STR={
  tilesAria:{pl:'Rodzaje pól',en:'Tile types'},
  players:{pl:'Gracze lub drużyny',en:'Players or teams'},
  addPlayer:{pl:'+ Dodaj gracza',en:'+ Add player'},
- privacy:{pl:'Używajcie pseudonimów lub nazw drużyn zamiast imion i nazwisk. Gra niczego nie zapisuje ani nie wysyła.',en:'Use nicknames or team names instead of real names. The game doesn’t save or send anything.'},
+ privacy:{pl:'Używajcie pseudonimów lub nazw drużyn zamiast imion i nazwisk. Bez pokoju gra niczego nie wysyła.',en:'Use nicknames or team names instead of real names. Without a room, the game doesn’t send anything.'},
  level:{pl:'Poziom',en:'Level'},
  length:{pl:'Długość gry',en:'Game length'},
  roundsN:{pl:n=>`${n} rund`,en:n=>`${n} rounds`},

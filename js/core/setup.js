@@ -5,7 +5,7 @@ let S=null;
 function countFor(lvl,cat){return QUIZ.filter(q=>q[0]===lvl&&q[1]===cat).length+TF.filter(q=>q[0]===lvl&&q[1]===cat).length}
 
 function renderSetup(){
-  S=null; $('#roundPill').hidden=true; $('#newGameWrap').hidden=true;
+  Room.stop(); S=null; $('#roundPill').hidden=true; $('#newGameWrap').hidden=true;
   const legend=['start','plus','minus','quiz','event'].map(tp=>tileHTML(tp,null)).join('');
   $('#main').innerHTML=`
   <section class="setup">
@@ -41,6 +41,7 @@ function renderSetup(){
         <div class="chips" id="mgChips">${Object.entries(MINIGAMES).map(([k,v])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${cfg.mgs.includes(k)}">${tr(v.n)}</button>`).join('')}</div>
         <p class="note">${t('keysNote')}</p>
       </div>
+      ${Room.card()}
     </div>
     <details class="how">
       <summary>${t('rulesTitle')}</summary>
@@ -48,7 +49,7 @@ function renderSetup(){
     </details>
     <div class="start-row"><button class="btn primary big" id="startBtn" type="button">${t('start')}</button></div>
   </section>`;
-  renderPlayers(); renderCats();
+  renderPlayers(); renderCats(); Room.bind();
   $('#addP').onclick=()=>{if(cfg.players.length<4){readNames();const used=cfg.players.map(p=>p.sym);cfg.players.push({name:t('playerN',cfg.players.length+1),sym:ELEMENTS.find(e=>!used.includes(e))});renderPlayers()}};
   $('#lvlSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lvl=b.dataset.l;$('#lvlSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCats()};
   $('#rndChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.rounds=+b.dataset.r;$('#rndChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -62,9 +63,11 @@ function renderPlayers(){
     <span class="tok big" style="--pc:${COLORS[i].c};--pk:${COLORS[i].k}">${p.sym}</span>
     <input type="text" id="pname${i}" maxlength="16" value="${esc(p.name)}" aria-label="${t('nameAria',i+1)}">
     <select id="psym${i}" aria-label="${t('tokAria',i+1)}">${ELEMENTS.map(e=>`<option ${e===p.sym?'selected':''}>${e}</option>`).join('')}</select>
+    <span class="phones" data-phones="${i}"></span>
     ${cfg.players.length>2?`<button class="btn ghost" type="button" data-rm="${i}" aria-label="${t('rmAria',i+1)}">✕</button>`:`<span class="keytag">${t('keyTag',BUZZ_KEYS[i].toUpperCase())}</span>`}
   </div>`).join('');
   $('#addP').disabled=cfg.players.length>=4;
+  $('#plist').onchange=()=>{readNames();Room.sync()};Room.sync();
   cfg.players.forEach((p,i)=>{$('#psym'+i).onchange=e=>{readNames();p.sym=e.target.value;renderPlayers()}});
   $('#plist').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{readNames();cfg.players.splice(+b.dataset.rm,1);renderPlayers()});
 }

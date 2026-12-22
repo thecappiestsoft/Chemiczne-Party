@@ -8,7 +8,7 @@ function applyStatic(){
   applyTheme();
   const sw=$('#langSw');sw.setAttribute('aria-label',t('langAria'));
   sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
-  restoreNG();
+  restoreNG();Room.chip();
 }
 function setLang(l){
   if(l===L)return;
@@ -18,7 +18,7 @@ function setLang(l){
   cfg.players.forEach(rn);
   applyStatic();
   if(!S){renderSetup();return}
-  S.players.forEach(rn);
+  S.players.forEach(rn);Room.sync();
   if($('#board')){buildBoard();renderSide();renderAll()}
   if(S.final&&!$('#overlay').hidden)showFinal();
 }
@@ -54,3 +54,4 @@ if(darkMq&&darkMq.addEventListener)darkMq.addEventListener('change',()=>{if(!the
 cfg.players.forEach(p=>{p.name=p.name.replace(DEFAULT_NAME,(m,a,d)=>t('playerN',d))});
 applyStatic();
 renderSetup();
+Room.boot();

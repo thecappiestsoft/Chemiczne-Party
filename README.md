@@ -16,7 +16,24 @@ python3 -m http.server 8000
 # potem: http://localhost:8000
 ```
 
-Jedyna zależność zewnętrzna to czcionki z Google Fonts (Bungee, Lexend, JetBrains Mono). Bez internetu gra działa na czcionkach systemowych.
+Czcionki pochodzą z Google Fonts (Bungee, Lexend, JetBrains Mono). Bez internetu gra działa na czcionkach systemowych. Internet jest potrzebny tylko do dodatku „Telefony drużyn”.
+
+## Telefony drużyn (dodatek)
+
+W ustawieniach kliknij „Otwórz pokój”. Uczniowie dołączają kodem albo QR i wybierają drużynę z planszy, a kto nie wybierze, trafia do najmniejszej. Bez pokoju gra działa tak samo jak wcześniej.
+
+| Gdzie | Co robią telefony |
+|---|---|
+| Pole „?” | Odpowiadają wszyscy naraz. Drużyna ma dobrze, gdy co najmniej połowa jej odpowiedzi jest poprawna: +5 atomów dla drużyny z ruchem, +1 dla pozostałych. Jeśli drużyna z ruchem nie ma telefonu, pytanie pojawia się na ekranie jak zwykle. |
+| Mini-gra „Cała klasa” | Co druga mini-gra: 5 pytań dla wszystkich, liczy się średni procent dobrych odpowiedzi w drużynie. |
+| Pozostałe mini-gry | Bez telefonów. W Wyścigu do przycisku o wyniku decydowałaby szybkość internetu, a w pozostałych gra się na wspólnej planszy. |
+
+- Na wspólnym ekranie widać tylko wyniki drużyn, nigdy pojedynczych osób. Każdy telefon pokazuje swoją odpowiedź i wyjaśnienie.
+- Pseudonimy są losowe, nie ma kont. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane.
+- Po odświeżeniu strony prowadzącego pokój i drużyny wracają, ale rozpoczęta gra planszowa nie (tak jak bez pokoju).
+- Połączenie zapewnia [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj).
+
+Test: `node tools/room-test.js` (Chrome albo Edge, bez internetu).
 
 ## Struktura
 
@@ -30,7 +47,8 @@ chemiczne-party/
 │   ├── 04-setup.css            # ekran ustawień (gracze, poziom, kategorie)
 │   ├── 05-board.css            # plansza, pola, pionki, panel graczy, kostka
 │   ├── 06-modal.css            # okna pytań, wyjaśnienia
-│   └── 07-minigames.css        # wygląd mini-gier, ranking, finał, toast
+│   ├── 07-minigames.css        # wygląd mini-gier, ranking, finał, toast
+│   └── 08-room.css             # telefony drużyn
 └── js/
     ├── data/
     │   ├── pl/quiz.js              # QUIZ – pytania wielokrotnego wyboru (baza)
@@ -49,7 +67,9 @@ chemiczne-party/
     │   ├── game.js             # start gry, plansza, pionki, panel boczny, log
     │   ├── modal.js            # toast i okna modalne
     │   ├── turn.js             # tura: rzut kostką, ruch, pola, zdarzenia, pytania
-    │   └── final.js            # ekran końcowy, podium, powtórka błędów
+    │   ├── final.js            # ekran końcowy, podium, powtórka błędów
+    │   └── room.js             # telefony drużyn: pokój, wspólne pytanie, ekran telefonu
+    ├── kapi-room.js            # moduł połączenia (kopia z repozytorium KapiRoom)
     ├── minigames/
     │   ├── _runner.js          # losowanie mini-gry, wyniki, nagrody
     │   ├── buzz.js             # Wyścig do przycisku

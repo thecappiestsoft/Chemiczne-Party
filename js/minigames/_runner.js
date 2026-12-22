@@ -1,7 +1,7 @@
 /* =========================== MINI-GRY =========================== */
 function nextMinigame(){if(!S.mgQueue.length)S.mgQueue=shuffle(S.cfg.mgs);return S.mgQueue.shift()}
 async function runMinigame(){
-  const id=nextMinigame(),mg=MINIGAMES[id];
+  const cls=Room.wantsClass(),id=cls?'klasa':nextMinigame(),mg=cls?Room.MG:MINIGAMES[id];
   openModal(`<div class="big-ico"><div class="tile" data-t="quiz"><span class="no">MG</span><span class="sym">${mg.sym}</span><span class="nm">${t('miniGame')}</span></div>
     <div><div class="mg-num">${t('mgEnd',S.round)}</div><h2>${tr(mg.n)}</h2></div></div>
     <p class="lead" style="font-weight:500">${tr(mg.d)}</p>
@@ -9,7 +9,7 @@ async function runMinigame(){
     <div class="actions"><button class="btn primary big" id="go" type="button" autofocus>${t('go')}</button></div>`,true);
   S.key=e=>{if(e.key==='Enter'){e.preventDefault();$('#go').click()}};
   await waitBtn('#go');
-  const score=await ({buzz:mgBuzz,bomb:mgBomb,memo:mgMemo,sort:mgSort,eq:mgEq})[id]();
+  const score=await ({buzz:mgBuzz,bomb:mgBomb,memo:mgMemo,sort:mgSort,eq:mgEq,klasa:Room.minigame})[id]();
   await mgResults(mg.n,score.s,score.label);
   closeModal();renderAll();
 }

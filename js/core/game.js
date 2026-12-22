@@ -2,7 +2,7 @@
 function startGame(){
   S={cfg:{...cfg,cats:[...cfg.cats],mgs:[...cfg.mgs]},players:cfg.players.map((p,i)=>({...p,i,color:COLORS[i].c,ink:COLORS[i].k,atoms:10,flasks:0,pos:0,ok:0,tot:0})),
     cur:0,round:1,flask:0,used:new Set(),wrong:[],mgQueue:[],log:[],busy:false,key:null};
-  S.flask=randomFlaskTile(0);
+  S.flask=randomFlaskTile(0); Room.sync();
   $('#roundPill').hidden=false; $('#newGameWrap').hidden=false;
   $('#main').innerHTML=`<section class="game"><div class="board" id="board"></div><aside class="side" id="side"></aside></section>`;
   buildBoard(); renderSide(); renderAll();

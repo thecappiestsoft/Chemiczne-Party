@@ -1,0 +1,31 @@
+/* Pokój: karta w ustawieniach, kod w nagłówku, pytanie dla telefonów, ekran telefonu */
+.room-card{grid-column:1/-1}
+.room-row{display:flex;gap:8px;flex-wrap:wrap}
+.room-chip{display:inline-flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:13px}
+.room-chip b{letter-spacing:.06em}
+.room-chip.off{color:var(--bad)}
+.kr-box{--kr-bg:var(--surface);--kr-fg:var(--ink);--kr-accent:var(--accent);--kr-accent-fg:var(--on-accent);--kr-muted:var(--muted);--kr-error:var(--bad);--kr-line:var(--line);--kr-font:1rem/1.45 var(--font-body)}
+.phones{font:500 12px var(--font-mono);color:var(--muted);grid-column:2/-1;order:9}
+.phones:empty{display:none}
+.room-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.room-teams>span{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:2px solid var(--pc);min-width:0}
+.room-teams .pn{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.room-teams b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.room-teams .tok.big{flex:none}
+div.ans{cursor:default}
+body.is-guest{padding:0;background-image:none}
+body.is-guest>:not(#guest):not(.toast){display:none!important}
+#guest{min-height:100dvh;display:flex;flex-direction:column;max-width:600px;margin:0 auto}
+#guest .g-top{background:var(--pc);color:var(--pk);padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:17px}
+#guest .g-top span{font-size:14px}
+#guest main{flex:1;padding:18px 16px}
+#guest h1{font-size:21px;line-height:1.35;margin:0 0 16px}
+#guest footer{padding:10px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#guest footer a{color:inherit}
+#guest summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted)}
+.g-list{display:grid;gap:10px}
+.g-ans,.g-team{min-height:58px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);text-align:left;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.g-ans:active{border-color:var(--accent)}
+.g-team{background:var(--pc);color:var(--pk);border-color:transparent;display:flex;align-items:center;gap:12px}
+.g-sym{font-family:var(--font-mono);min-width:1.8em}
+.g-msg{color:var(--bad);font-weight:600}
