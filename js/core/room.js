@@ -1,6 +1,6 @@
 /* =========================== POKÓJ: TELEFONY DRUŻYN (dodatek) ===========================
    Uczniowie dołączają kodem albo QR do drużyn z planszy i odpowiadają wszyscy naraz.
-   Bez pokoju gra działa jak dotąd. Połączenie: js/kapi-room.js (kopia modułu KapiRoom, nie zmieniać tutaj).
+   Bez pokoju gra działa jak dotąd. Połączenie: js/kapi-room.js (kopia modułu CappyRoom, nie zmieniać tutaj).
    Poprawna odpowiedź trafia na telefony dopiero po zakończeniu odpowiadania. */
 Object.assign(STR,{
  rTitle:{pl:'Telefony drużyn',en:'Team phones'},
@@ -21,7 +21,7 @@ Object.assign(STR,{
  rOver:{pl:'Pokój jest zamknięty',en:'The room is closed'}, rLeave:{pl:'Wyjdź z pokoju',en:'Leave the room'}, rBack:{pl:'Wróć do gry',en:'Back to the game'}, rClose:{pl:'Zamknij',en:'Close'}
 });
 const Room=(()=>{
-  const KR=window.KapiRoom,SECS={sp:30,lo:35,tech:40},QN=5;
+  const KR=window.CappyRoom,SECS={sp:30,lo:35,tech:40},QN=5;
   const MG={n:{pl:'Cała klasa',en:'Whole Class'},sym:'Kl',d:{pl:'5 pytań na telefonach, odpowiadają wszyscy naraz. Liczy się średni procent dobrych odpowiedzi w drużynie, więc wielkość drużyny nie ma znaczenia.',en:'5 questions on the phones, everyone answers at once. The average share of correct answers counts, so team size doesn’t matter.'}};
   let host=null,guest=null,lastClass=false,stop=null;
   function opts(){

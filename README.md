@@ -31,7 +31,7 @@ W ustawieniach kliknij „Otwórz pokój”. Uczniowie dołączają kodem albo Q
 - Na wspólnym ekranie widać tylko wyniki drużyn, nigdy pojedynczych osób. Każdy telefon pokazuje swoją odpowiedź i wyjaśnienie.
 - Pseudonimy są losowe, nie ma kont. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane.
 - Po odświeżeniu strony prowadzącego pokój i drużyny wracają, ale rozpoczęta gra planszowa nie (tak jak bez pokoju).
-- Połączenie zapewnia [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj).
+- Połączenie zapewnia [CappyRoom](https://github.com/thecappiestsoft/CappyRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj).
 
 Test: `node tools/room-test.js` (Chrome albo Edge, bez internetu).
 
@@ -69,7 +69,7 @@ chemiczne-party/
     │   ├── turn.js             # tura: rzut kostką, ruch, pola, zdarzenia, pytania
     │   ├── final.js            # ekran końcowy, podium, powtórka błędów
     │   └── room.js             # telefony drużyn: pokój, wspólne pytanie, ekran telefonu
-    ├── kapi-room.js            # moduł połączenia (kopia z repozytorium KapiRoom)
+    ├── kapi-room.js            # moduł połączenia (kopia z repozytorium CappyRoom)
     ├── minigames/
     │   ├── _runner.js          # losowanie mini-gry, wyniki, nagrody
     │   ├── buzz.js             # Wyścig do przycisku
