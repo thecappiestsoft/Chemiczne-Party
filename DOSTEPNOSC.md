@@ -18,11 +18,11 @@ Błędy WCAG w axe przed i po poprawkach: 88 → 0. Liczone łącznie na wszystk
 - [x] Pola, listy i przyciski mają nazwy, wybrane przyciski mają stan (1.3.1, 4.1.2)
 - [x] Kontrast sprawdzony w każdym motywie i każdej skórce (1.4.3)
 - [x] Dobra i zła odpowiedź mają napis, nie tylko kolor (1.4.1)
+- [x] Czas w minigrach można wydłużyć 3 albo 10 razy (2.2.1)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Minigry na czas: ustawienie dłuższego czasu albo gry bez limitu (2.2.1).
 
 ## Znane ograniczenia
 

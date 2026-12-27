@@ -24,7 +24,7 @@ function sortTurn(p,set,score){return new Promise(resolve=>{
     $('#modal').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>choose(+b.dataset.b));
     S.key=e=>{if(/^[1-4]$/.test(e.key)&&+e.key<=bins.length){e.preventDefault();choose(+e.key-1)}};
     show();
-    const iv=setInterval(()=>{tm-=.1;$('#sbar i').style.width=Math.max(0,tm/20*100)+'%';$('#sbar').classList.toggle('warn',tm<5);
+    const iv=setInterval(()=>{tm-=TIK();$('#sbar i').style.width=Math.max(0,tm/20*100)+'%';$('#sbar').classList.toggle('warn',tm<5);
       if(tm<=0){done=true;clearInterval(iv);sfx.win();$('#sitem').className='sort-item';$('#sitem').innerHTML=t('pts',pts);
         $('#sfb').textContent=t('timeUpX');$('#modal').querySelectorAll('[data-b]').forEach(b=>b.disabled=true);
         $('#modal').insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn primary big" id="next" type="button">${t('next')}</button></div>`);

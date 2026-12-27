@@ -19,7 +19,7 @@ function mgBomb(){return new Promise(resolve=>{
     if(ok){p.ok++;score[holder]++;sfx.ok();$('#bres').innerHTML=`<div class="expl ok"><b>${t('bombOk')}</b>${fmt(qExpl(cur))}</div>`;holder=(holder+1)%n;nextStmt()}
     else{sfx.bad();recordWrong(cur,'tf');lock=true;$('#bres').innerHTML=`<div class="expl bad"><b>${t('bombBad',cur[3])}</b>${fmt(qExpl(cur))}</div>`;
       setTimeout(()=>{lock=false;if(!done)nextStmt()},1300)}}
-  const iv=setInterval(()=>{if(done)return;elapsed+=.1;const r=elapsed/fuse;
+  const iv=setInterval(()=>{if(done)return;elapsed+=TIK();const r=elapsed/fuse;
     $('#bomb').style.setProperty('--spd',Math.max(.08,.6-r*.55)+'s');if(Math.random()<r*.25)sfx.tick();if(elapsed>=fuse)explode()},100);
   function explode(){done=true;clearInterval(iv);sfx.boom();const p=ps[holder];
     const order=score.map((s,i)=>i===holder?-1:s);
