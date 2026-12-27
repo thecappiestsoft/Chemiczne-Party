@@ -40,6 +40,8 @@ const STR={
  privacy:{pl:'Używajcie pseudonimów lub nazw drużyn zamiast imion i nazwisk. Bez pokoju gra niczego nie wysyła.',en:'Use nicknames or team names instead of real names. Without a room, the game doesn’t send anything.'},
  level:{pl:'Poziom',en:'Level'},
  length:{pl:'Długość gry',en:'Game length'},
+ czasH:{pl:'Czas w minigrach',en:'Time in minigames'},
+ czasN:{pl:n=>n===1?'zwykły':n===3?'3 razy dłuższy':'10 razy dłuższy',en:n=>n===1?'normal':n===3?'3 times longer':'10 times longer'},
  roundsN:{pl:n=>`${n} rund`,en:n=>`${n} rounds`},
  cats:{pl:'Kategorie pytań',en:'Question categories'},
  mgs:{pl:'Mini-gry',en:'Mini-games'},

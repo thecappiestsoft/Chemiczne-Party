@@ -6,7 +6,7 @@ async function mgEq(){
 }
 function eqTurn(p,pool,secs,score){return new Promise(resolve=>{
   openModal(`<div class="mg-title"><h2>${tr(MINIGAMES.eq.n)}</h2><span class="mg-num">${t('eqSub')}</span></div>${turnbar(p.i,score,t('eqSuf'))}
-    <p class="lead" style="text-align:center">${t('nowPlays',`<span style="color:${p.color}">${esc(p.name)}</span>`,secs)}</p>
+    <p class="lead" style="text-align:center">${t('nowPlays',`<span style="color:${p.color}">${esc(p.name)}</span>`,secs*(S.cfg.czas||1))}</p>
     <p class="note" style="text-align:center">${t('eqHint')}</p>
     <div class="actions" style="justify-content:center"><button class="btn primary big" id="go" type="button" autofocus>${t('ready')}</button></div>`,true);
   S.key=e=>{if(e.key==='Enter'){e.preventDefault();$('#go').click()}};
@@ -29,7 +29,7 @@ function eqTurn(p,pool,secs,score){return new Promise(resolve=>{
     $('#chk').onclick=check;$('#skip').onclick=()=>{if(!done)show()};
     S.key=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
     show();
-    const iv=setInterval(()=>{tm-=.1;$('#ebar i').style.width=Math.max(0,tm/secs*100)+'%';$('#ebar').classList.toggle('warn',tm<8);
+    const iv=setInterval(()=>{tm-=TIK();$('#ebar i').style.width=Math.max(0,tm/secs*100)+'%';$('#ebar').classList.toggle('warn',tm<8);
       if(tm<=0){done=true;clearInterval(iv);sfx.win();
         $('#eat').innerHTML=`<span>${t('solution',eq.k.join(' : '))}</span>`;$('#modal').querySelectorAll('.coef button,#chk,#skip').forEach(b=>b.disabled=true);
         $('#modal').insertAdjacentHTML('beforeend',`<p class="lead" style="text-align:center">${t('timeUpX')} ${esc(p.name)}: ${t('eqN',pts)}</p><div class="actions"><button class="btn primary big" id="next" type="button">${t('next')}</button></div>`);

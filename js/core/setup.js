@@ -1,5 +1,7 @@
 /* =========================== USTAWIENIA =========================== */
-let cfg={players:[{name:t('playerN',1),sym:'Na'},{name:t('playerN',2),sym:'Fe'},{name:t('playerN',3),sym:'Au'}],lvl:'sp',cats:Object.keys(CATS),mgs:Object.keys(MINIGAMES),rounds:8};
+let cfg={players:[{name:t('playerN',1),sym:'Na'},{name:t('playerN',2),sym:'Fe'},{name:t('playerN',3),sym:'Au'}],lvl:'sp',cats:Object.keys(CATS),mgs:Object.keys(MINIGAMES),rounds:8,czas:(()=>{try{const v=+localStorage.getItem('chem-party-czas');return [1,3,10].includes(v)?v:1}catch(e){return 1}})()};
+/* ile sekund zegara minigry mija w 0,1 s prawdziwego czasu */
+const TIK=()=>.1/((S&&S.cfg&&S.cfg.czas)||1);
 let S=null;
 
 function countFor(lvl,cat){return QUIZ.filter(q=>q[0]===lvl&&q[1]===cat).length+TF.filter(q=>q[0]===lvl&&q[1]===cat).length}
@@ -31,6 +33,8 @@ function renderSetup(){
         <div class="seg" id="lvlSeg">${Object.entries(LVLS).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${cfg.lvl===k}"><b>${tr(v.n)}</b><small>${tr(v.d)}</small></button>`).join('')}</div>
         <h3 style="margin-top:18px">${t('length')}</h3>
         <div class="chips" id="rndChips">${[5,8,12].map(r=>`<button class="chip" type="button" data-r="${r}" aria-pressed="${cfg.rounds===r}">${t('roundsN',r)} <span class="cnt">~${Math.round(r*4.5)} min</span></button>`).join('')}</div>
+        <h3 style="margin-top:16px">${t('czasH')}</h3>
+        <div class="chips" id="czasChips">${[1,3,10].map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${cfg.czas===c}">${t('czasN',c)}</button>`).join('')}</div>
       </div>
       <div class="card">
         <h3>${t('cats')}</h3>
@@ -52,6 +56,7 @@ function renderSetup(){
   renderPlayers(); renderCats(); Room.bind();
   $('#addP').onclick=()=>{if(cfg.players.length<4){readNames();const used=cfg.players.map(p=>p.sym);cfg.players.push({name:t('playerN',cfg.players.length+1),sym:ELEMENTS.find(e=>!used.includes(e))});renderPlayers()}};
   $('#lvlSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lvl=b.dataset.l;$('#lvlSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCats()};
+  $('#czasChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.czas=+b.dataset.c;try{localStorage.setItem('chem-party-czas',cfg.czas)}catch(x){}$('#czasChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#rndChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.rounds=+b.dataset.r;$('#rndChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#mgChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.m;
     if(cfg.mgs.includes(k)){if(cfg.mgs.length>1)cfg.mgs=cfg.mgs.filter(x=>x!==k)}else cfg.mgs.push(k);

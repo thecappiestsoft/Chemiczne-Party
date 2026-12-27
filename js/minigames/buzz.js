@@ -15,8 +15,8 @@ function buzzRound(q,qi,n,score){return new Promise(resolve=>{
   let locked=new Set(),active=-1,done=false,tm=20,at=0;
   const pads=[...$('#modal').querySelectorAll('.pad')],btns=[...$('#modal').querySelectorAll('.ans')];
   const iv=setInterval(()=>{if(done)return;
-    if(active>=0){at-=.1;$('#qbar i').style.width=Math.max(0,at/8*100)+'%';$('#qbar').classList.add('warn');if(at<=0)choose(-1)}
-    else{tm-=.1;$('#qbar i').style.width=Math.max(0,tm/20*100)+'%';$('#qbar').classList.remove('warn');if(tm<=0)reveal(-1)}},100);
+    if(active>=0){at-=TIK();$('#qbar i').style.width=Math.max(0,at/8*100)+'%';$('#qbar').classList.add('warn');if(at<=0)choose(-1)}
+    else{tm-=TIK();$('#qbar i').style.width=Math.max(0,tm/20*100)+'%';$('#qbar').classList.remove('warn');if(tm<=0)reveal(-1)}},100);
   function buzz(i){if(done||active>=0||locked.has(i)||i>=ps.length)return;active=i;at=8;sfx.buzz();
     pads.forEach((p,k)=>p.classList.toggle('active',k===i));btns.forEach(b=>{if(!b.classList.contains('bad'))b.disabled=false});
     $('#qres').innerHTML=`<p class="note" style="text-align:center">${t('buzzAnswering',esc(ps[i].name),ans.length)}</p>`}
