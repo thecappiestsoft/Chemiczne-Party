@@ -23,7 +23,7 @@ const CATS={
  przemysl:{pl:'Przemysł i środowisko',en:'Industry and environment'}};
 
 const STR={
- docTitle:{pl:'Chemiczne Party',en:'Chemistry Party'},
+ docTitle:{pl:'Chemiczne Party – gra planszowa z chemii',en:'Chemistry Party – a chemistry board game'},
  brand:{pl:'Chemiczne <span>Party</span>',en:'Chemistry <span>Party</span>'},
  langAria:{pl:'Język',en:'Language'},
  sound:{pl:on=>'Dźwięk: '+(on?'wł.':'wył.'),en:on=>'Sound: '+(on?'on':'off')},
